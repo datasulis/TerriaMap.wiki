@@ -37,8 +37,8 @@ To change the base maps and customise icons (e.g. to remove map of Australia), t
 * Update `index.js` and [reference your new function and file](https://github.com/datasulis/TerriaMap/blob/c5eaa3b7bc0160d0c6241edd08629e3a8068e533/index.js#L83-L84), rather than the old
 * At this point if you've made the correct changes, you should be able to run `npm run gulp` to rebuild the application. You'll get errors if there are any missing images, require paths are incorrect, etc. You won't have any visible changes except removal of the australian base maps
 * I then edited my new file to file to add some different base maps. I removed the NASA basemaps and these don't have a great zoom level for local data
-* You can easily add open tile servers, e.g. from Stamen or OpenStreetMap, by using the `OpenStreetMapCatalogItem` entry. See [this example](https://github.com/datasulis/TerriaMap/blob/c5eaa3b7bc0160d0c6241edd08629e3a8068e533/lib/ViewModels/createCustomGlobalBaseMapOptions.js#L44-L55). You can easily add the appropriate base URL, a custom image for the UI, base map name and necessary attributions.
-* After a re-build you should have your own customised set of basemaps.
+* You can add existing open tile servers, e.g. from Stamen or OpenStreetMap, by using the `OpenStreetMapCatalogItem` entry. See [this example](https://github.com/datasulis/TerriaMap/blob/c5eaa3b7bc0160d0c6241edd08629e3a8068e533/lib/ViewModels/createCustomGlobalBaseMapOptions.js#L44-L55). You can customise to add the appropriate base URL for the tile set, a custom image for the UI, base map name and necessary attributions.
+* After a re-build the application should display your customised set of basemaps rather than the default
 
 ## Customising the Catalogue
 
@@ -51,7 +51,11 @@ To change the base maps and customise icons (e.g. to remove map of Australia), t
 
 ### WMS Servers
 
-* [bath.json](https://github.com/datasulis/TerriaMap/blob/c5eaa3b7bc0160d0c6241edd08629e3a8068e533/wwwroot/init/bath.json) for examples of registering INSPIRE WMS and WFS servers
+* See [bath.json](https://github.com/datasulis/TerriaMap/blob/c5eaa3b7bc0160d0c6241edd08629e3a8068e533/wwwroot/init/bath.json) for examples of registering INSPIRE WMS and WFS servers
 * Some servers in UK require a username and password to access endpoints and layers. See [this example for how to add authentication parameters](https://github.com/datasulis/TerriaMap/blob/c5eaa3b7bc0160d0c6241edd08629e3a8068e533/wwwroot/init/bath.json#L49) via `itemProperties`.
+* There is [a known issue with lat/lon order](https://github.com/TerriaJS/terriajs/issues/3165).
 
+### Open Data Catalogues
 
+* Terria supports Socrata data portals. Adding [an entry](https://github.com/datasulis/TerriaMap/blob/master/wwwroot/init/bath.json#L21-L27) will allow you to automatically browse maps published on the server. However it has some limits. It appears to only recognise items that are "native" maps, e.g. geospatial files that have been uploaded and published. It doesn't include tabular data that have lat/long or Socrata's custom `location` columns. It also doesn't include maps created from those sources. So seems fairly limited at present.
+* There is no native support for OpenDataSoft portals. But it appears that these expose a WFS endpoint which provides some means of browsing a portal. You can [see an example of using that here](https://github.com/datasulis/TerriaMap/blob/master/wwwroot/init/bath.json#L72-L78). Haven't investigated whether there's any limits to how this is handled. This does sometimes trigger the [lat/lon issue](https://github.com/TerriaJS/terriajs/issues/3165).
